@@ -1,0 +1,48 @@
+{
+  "name": "nestjs-template",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "author": "moffy-Black",
+  "workspaces": [
+    "src",
+    "packages/db",
+    "packages/env",
+    "packages/faker",
+    "packages/model",
+    "packages/typescript-config"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "format": "turbo run format",
+    "format:package-json": "sort-package-json package.json src/package.json packages/*/package.json",
+    "lint": "turbo run lint",
+    "lint:package-json": "sort-package-json --check package.json src/package.json packages/*/package.json",
+    "start": "npm -w @repo/app run start",
+    "start:dev": "npm -w @repo/app run start:dev",
+    "start:prod": "npm -w @repo/app run start:prod",
+    "test": "turbo run test",
+    "test:cov": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@repo/typescript-config": "*",
+    "@types/node": "22.12.0",
+    "@types/supertest": "6.0.2",
+    "@vitest/coverage-v8": "3.2.4",
+    "prettier": "3.3.3",
+    "sort-package-json": "3.4.0",
+    "source-map-support": "0.5.21",
+    "supertest": "7.0.0",
+    "ts-loader": "9.5.1",
+    "ts-node": "10.9.2",
+    "tsconfig-paths": "4.2.0",
+    "tsx": "4.21.0",
+    "turbo": "2.3.3",
+    "typescript": "5.6.2",
+    "vitest": "3.2.4"
+  },
+  "packageManager": "npm@10.9.0"
+}

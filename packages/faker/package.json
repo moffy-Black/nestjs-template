@@ -1,0 +1,19 @@
+{
+    "name": "@repo/faker",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./user": "./dist/src/user.js"
+    },
+    "scripts": {
+        "build": "tsc -p ./tsconfig.json",
+        "dev": "tsc -p ./tsconfig.json --watch --preserveWatchOutput",
+        "format": "biome check --write --unsafe --linter-enabled=false .",
+        "lint": "biome check .",
+        "test": "vitest run ./test --passWithNoTests"
+    },
+    "dependencies": {
+        "@faker-js/faker": "10.1.0",
+        "@repo/model": "*"
+    }
+}

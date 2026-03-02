@@ -1,0 +1,13 @@
+{
+    "name": "@repo/typescript-config",
+    "private": true,
+    "scripts": {
+        "build": "echo \"no build for @repo/typescript-config\"",
+        "format": "biome check --write --unsafe --linter-enabled=false .",
+        "lint": "biome check .",
+        "test": "vitest run ./test --passWithNoTests"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

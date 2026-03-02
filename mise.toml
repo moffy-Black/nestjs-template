@@ -1,0 +1,76 @@
+[tools]
+node = "22.21.0"
+"npm:npm" = "10.9.0"
+
+[tasks.setup]
+description = "依存関係をインストールし、.env を初期化する"
+run = """
+npm ci --workspaces --include-workspace-root
+if [ ! -f .env ]; then
+  cp .env.example .env
+fi
+if [ ! -f .env.test ]; then
+  cp .env.test.example .env.test
+fi
+"""
+
+[tasks.up]
+description = "Docker コンテナを起動する"
+run = "docker compose up -d"
+
+[tasks.down]
+description = "Docker コンテナを停止して削除する"
+run = "docker compose down"
+
+[tasks.migrate]
+description = "マイグレーションを実行する"
+run = """
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
+npm -w @repo/db exec -- drizzle-kit migrate --config=./drizzle.config.ts
+"""
+
+[tasks.start]
+description = "アプリを開発モードで起動する"
+run = """
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
+npm run dev
+"""
+
+[tasks.migrate-test]
+description = "test DB をリセットしてマイグレーションを実行する"
+run = """
+if [ -f .env.test ]; then
+  set -a
+  . ./.env.test
+  set +a
+fi
+npm -w @repo/db exec -- drizzle-kit migrate --config=./drizzle.config.ts
+"""
+
+[tasks.test]
+description = "テストを実行する"
+run = """
+npm run test
+"""
+
+[tasks.format]
+description = "フォーマットを実行する"
+run = """
+npm run format
+npm run format:package-json
+"""
+
+[tasks.lint]
+description = "リンターを実行する"
+run = """
+npm run lint
+npm run lint:package-json
+"""
