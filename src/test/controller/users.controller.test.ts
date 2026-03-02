@@ -30,10 +30,10 @@ describe("UsersController", () => {
 
     describe("findAll", () => {
         it("should return an array of users", async () => {
-            const result = [{ name: "Taro" }, { name: "Jiro" }];
-            vi.spyOn(usersService, "findAll").mockResolvedValue(result);
+            const users = [{ name: "Taro" }, { name: "Jiro" }];
+            vi.spyOn(usersService, "findAll").mockResolvedValue(users);
 
-            await expect(usersController.findAll()).resolves.toBe(result);
+            await expect(usersController.findAll()).resolves.toEqual({ users });
         });
     });
 
@@ -46,9 +46,9 @@ describe("UsersController", () => {
             };
             vi.spyOn(usersService, "findById").mockResolvedValue(result);
 
-            await expect(usersController.findById("u1")).resolves.toEqual(
-                result,
-            );
+            await expect(
+                usersController.findById({ id: "u1" }),
+            ).resolves.toEqual(result);
             expect(usersService.findById).toHaveBeenCalledWith("u1");
         });
     });
@@ -63,9 +63,9 @@ describe("UsersController", () => {
             };
             vi.spyOn(usersService, "update").mockResolvedValue(result);
 
-            await expect(usersController.update("u1", body)).resolves.toEqual(
-                result,
-            );
+            await expect(
+                usersController.update({ id: "u1", ...body }),
+            ).resolves.toEqual(result);
             expect(usersService.update).toHaveBeenCalledWith("u1", body);
         });
     });
@@ -74,7 +74,11 @@ describe("UsersController", () => {
         it("should call usersService.delete", async () => {
             vi.spyOn(usersService, "delete").mockResolvedValue(undefined);
 
-            await expect(usersController.delete("u1")).resolves.toBeUndefined();
+            await expect(usersController.delete({ id: "u1" })).resolves.toEqual(
+                {
+                    success: true,
+                },
+            );
             expect(usersService.delete).toHaveBeenCalledWith("u1");
         });
     });

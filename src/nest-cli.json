@@ -1,4 +1,8 @@
 {
     "collection": "@nestjs/schematics",
-    "sourceRoot": "."
+    "sourceRoot": ".",
+    "compilerOptions": {
+        "assets": ["proto/**/*.proto"],
+        "watchAssets": true
+    }
 }

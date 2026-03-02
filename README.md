@@ -1,6 +1,6 @@
 # NestJS Template
 
-`User` の CRUD API を持つ NestJS テンプレートです。DBレイヤーは Drizzle + PostgreSQL で構成しています。
+`User` の CRUD gRPC API を持つ NestJS テンプレートです。DBレイヤーは Drizzle + PostgreSQL で構成しています。
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ mise run migrate
 mise run start
 ```
 
-- API: `http://localhost:3000`
+- gRPC: `localhost:50051`
 - PostgreSQL: `localhost:5432`
 - `.env` / `.env.test` には `DATABASE_URL` が必要です（`mise run setup` で `.env.example` から初期化）。
 
@@ -49,46 +49,62 @@ mise run test
 - フォーマット: `mise run format`
 - Lint: `mise run lint`
 
-## API
+## gRPC Request Test (grpcurl)
+
+`grpcurl` を使ってローカルの gRPC サーバー (`localhost:50051`) を呼び出せます。
+
+### Prerequisite
+
+```bash
+brew install grpcurl
+```
 
 ### Create User
 
-`POST /users`
-
-```json
-{
-  "name": "Taro",
-  "email": "taro@example.com"
-}
+```bash
+grpcurl -plaintext \
+  -import-path src/proto \
+  -proto users.proto \
+  -d '{"name":"Taro","email":"taro@example.com"}' \
+  localhost:50051 users.UsersService/CreateUser
 ```
 
 ### Find All Users
 
-`GET /users`
-
-```json
-[
-  { "name": "Taro" },
-  { "name": "Jiro" }
-]
+```bash
+grpcurl -plaintext \
+  -import-path src/proto \
+  -proto users.proto \
+  -d '{}' \
+  localhost:50051 users.UsersService/FindAllUsers
 ```
 
 ### Find User By Id
 
-`GET /users/:id`
+```bash
+grpcurl -plaintext \
+  -import-path src/proto \
+  -proto users.proto \
+  -d '{"id":"<USER_ID>"}' \
+  localhost:50051 users.UsersService/FindUserById
+```
 
 ### Update User
 
-`PATCH /users/:id`
-
-```json
-{
-  "name": "Taro Yamada"
-}
+```bash
+grpcurl -plaintext \
+  -import-path src/proto \
+  -proto users.proto \
+  -d '{"id":"<USER_ID>","name":"Taro Yamada"}' \
+  localhost:50051 users.UsersService/UpdateUser
 ```
 
 ### Delete User
 
-`DELETE /users/:id`
-
-Response: `204 No Content`
+```bash
+grpcurl -plaintext \
+  -import-path src/proto \
+  -proto users.proto \
+  -d '{"id":"<USER_ID>"}' \
+  localhost:50051 users.UsersService/DeleteUser
+```

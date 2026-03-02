@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package users;
+
+service UsersService {
+  rpc CreateUser (CreateUserRequest) returns (UserReply);
+  rpc FindAllUsers (FindAllUsersRequest) returns (FindAllUsersReply);
+  rpc FindUserById (FindUserByIdRequest) returns (UserReply);
+  rpc UpdateUser (UpdateUserRequest) returns (UserReply);
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserReply);
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message FindAllUsersRequest {}
+
+message FindAllUsersReply {
+  repeated UserSummary users = 1;
+}
+
+message UserSummary {
+  string name = 1;
+}
+
+message FindUserByIdRequest {
+  string id = 1;
+}
+
+message UpdateUserRequest {
+  string id = 1;
+  optional string name = 2;
+  optional string email = 3;
+}
+
+message DeleteUserRequest {
+  string id = 1;
+}
+
+message DeleteUserReply {
+  bool success = 1;
+}
+
+message UserReply {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+}

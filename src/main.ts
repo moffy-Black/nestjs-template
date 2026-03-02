@@ -1,9 +1,22 @@
+import { fileURLToPath } from "node:url";
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
+import { Transport } from "@nestjs/microservices";
 import { AppModule } from "./app.module.js";
 
 async function bootstrap(): Promise<void> {
-    const app = await NestFactory.create(AppModule);
+    const protoPath = fileURLToPath(
+        new URL("./proto/users.proto", import.meta.url),
+    );
+
+    const app = await NestFactory.createMicroservice(AppModule, {
+        transport: Transport.GRPC,
+        options: {
+            package: "users",
+            protoPath,
+            url: "0.0.0.0:50051",
+        },
+    });
 
     app.useGlobalPipes(
         new ValidationPipe({
@@ -13,7 +26,7 @@ async function bootstrap(): Promise<void> {
         }),
     );
 
-    await app.listen(3000);
+    await app.listen();
 }
 
 void bootstrap();

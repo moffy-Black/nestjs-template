@@ -1,14 +1,5 @@
-import {
-    Body,
-    Controller,
-    Delete,
-    Get,
-    HttpCode,
-    HttpStatus,
-    Param,
-    Patch,
-    Post,
-} from "@nestjs/common";
+import { Controller } from "@nestjs/common";
+import { GrpcMethod } from "@nestjs/microservices";
 import {
     IsEmail,
     IsNotEmpty,
@@ -30,6 +21,10 @@ class CreateUserRequest {
 }
 
 class UpdateUserRequest {
+    @IsString()
+    @IsNotEmpty()
+    id!: string;
+
     @IsOptional()
     @IsString()
     @MaxLength(100)
@@ -41,33 +36,47 @@ class UpdateUserRequest {
     email?: string;
 }
 
-@Controller("users")
+class FindByIdRequest {
+    @IsString()
+    @IsNotEmpty()
+    id!: string;
+}
+
+class DeleteUserRequest {
+    @IsString()
+    @IsNotEmpty()
+    id!: string;
+}
+
+@Controller()
 export class UsersController {
     constructor(private readonly usersService: UsersService) {}
 
-    @Post()
-    async create(@Body() body: CreateUserRequest) {
-        return this.usersService.create(body);
+    @GrpcMethod("UsersService", "CreateUser")
+    async create(data: CreateUserRequest) {
+        return this.usersService.create(data);
     }
 
-    @Get()
+    @GrpcMethod("UsersService", "FindAllUsers")
     async findAll() {
-        return this.usersService.findAll();
+        const users = await this.usersService.findAll();
+        return { users };
     }
 
-    @Get(":id")
-    async findById(@Param("id") id: string) {
-        return this.usersService.findById(id);
+    @GrpcMethod("UsersService", "FindUserById")
+    async findById(data: FindByIdRequest) {
+        return this.usersService.findById(data.id);
     }
 
-    @Patch(":id")
-    async update(@Param("id") id: string, @Body() body: UpdateUserRequest) {
+    @GrpcMethod("UsersService", "UpdateUser")
+    async update(data: UpdateUserRequest) {
+        const { id, ...body } = data;
         return this.usersService.update(id, body);
     }
 
-    @Delete(":id")
-    @HttpCode(HttpStatus.NO_CONTENT)
-    async delete(@Param("id") id: string): Promise<void> {
-        await this.usersService.delete(id);
+    @GrpcMethod("UsersService", "DeleteUser")
+    async delete(data: DeleteUserRequest): Promise<{ success: true }> {
+        await this.usersService.delete(data.id);
+        return { success: true };
     }
 }

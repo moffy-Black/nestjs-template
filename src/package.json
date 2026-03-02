@@ -14,8 +14,11 @@
         "test": "vitest run ./test --passWithNoTests"
     },
     "dependencies": {
+        "@grpc/grpc-js": "1.9.15",
+        "@grpc/proto-loader": "0.7.13",
         "@nestjs/common": "11.1.14",
         "@nestjs/core": "11.1.14",
+        "@nestjs/microservices": "11.1.14",
         "@nestjs/platform-express": "11.1.14",
         "@repo/db": "*",
         "@repo/faker": "*",
